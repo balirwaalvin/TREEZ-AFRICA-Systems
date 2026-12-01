@@ -79,6 +79,7 @@ This repository contains the official company website — a modern, animated, mu
 | 📝 **Blog** | Editorial article index (date-tile rows), categories, reading times |
 | 📰 **Blog Post** | Full article template with share buttons and related posts |
 | 📞 **Contact** | Contact form, info ledger, Google Maps embed, 7-item FAQ accordion |
+| 🔒 **Secure Clipboard** | Seal pasted or typed text behind a link. It is encrypted in the browser (AES-256-GCM, key only in the link's `#`), the database holds only ciphertext, and the page shows a fingerprint instead of the text: opening it means copying it and pasting it elsewhere. Optional delete-after-first-copy; clips expire after 1 hour to 30 days |
 | 🚫 **404** | Custom not-found page with the requested path and quick links back |
 
 <br>
@@ -100,6 +101,7 @@ TREEZ-AFRICA-Systems/
 │   ├── auth.ts             # Admin passwords, sessions and sign-in limits
 │   ├── http.ts             # JSON, validation and rate limiting helpers
 │   ├── receipts.ts         # Invoices, receipts and the receipt email (sent through Resend)
+│   ├── clips.ts            # Sealed clips for /clip/: stores ciphertext only, burn-after-copy, expiry
 │   └── mail/               # Mailboxes at mail.treez.tech: sign-in, messages, Resend client and webhook
 ├── migrations/             # D1 (database) schema
 ├── scripts/                # create-admin.mjs, create-mailbox.mjs, backup.mjs, backup-schedule.sh, mail-catcher.mjs, push-keys.mjs
@@ -115,6 +117,7 @@ TREEZ-AFRICA-Systems/
     ├── blog/index.html         # Blog & Insights — served at /blog/
     ├── blog-post/index.html    # Blog Article Template — served at /blog-post/?id=…
     ├── contact/index.html      # Contact Us + FAQ — served at /contact/
+    ├── clip/index.html         # Secure Clipboard — served at /clip/ (links are /clip/#<id>.<key>)
     ├── admin/index.html        # Private admin workspace — served at /admin/
     ├── mail/index.html         # treez.tech mailboxes — served at the root of mail.treez.tech
     ├── about.html, services.html, …   # Redirect stubs -> their /slug/ equivalent
