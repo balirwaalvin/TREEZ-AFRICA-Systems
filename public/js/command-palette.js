@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Book a project', hint: 'Start a consultation', href: '/booking/', group: 'Actions' },
     { label: 'Call us', hint: '+256 782 607 351', href: 'tel:+256782607351', group: 'Actions' },
     { label: 'Email us', hint: 'care@treez.tech', href: 'mailto:care@treez.tech', group: 'Actions' },
+    { label: 'Secure Clipboard', hint: 'Share text sealed behind a link', href: '/clip/', group: 'Actions' },
     { label: 'Web Application Development', hint: 'Service', href: '/services/', group: 'Services' },
     { label: 'Mobile App Development', hint: 'Service', href: '/services/', group: 'Services' },
     { label: 'Enterprise Banking Systems', hint: 'Service', href: '/services/', group: 'Services' },
