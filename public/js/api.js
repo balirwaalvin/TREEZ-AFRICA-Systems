@@ -147,6 +147,13 @@ window.TREEZ_API = (() => {
       pushUnsubscribe: (endpoint) => request('/mail/push/delete', { method: 'POST', body: { endpoint } }),
       pushTest: () => request('/mail/push/test', { method: 'POST', body: {} })
     },
+    // Sealed clips (/clip/). Only ciphertext and a hash of the key are ever sent.
+    clips: {
+      create: (clip) => request('/clips', { method: 'POST', body: clip }),
+      info: (clipId) => request(`/clips/${id(clipId)}`),
+      open: (clipId, keyCheck) => request(`/clips/${id(clipId)}/open`, { method: 'POST', body: { keyCheck } }),
+      remove: (clipId, deleteToken) => request(`/clips/${id(clipId)}`, { method: 'DELETE', body: { deleteToken } })
+    },
     sendMessage: (fields) => request('/messages', { method: 'POST', body: fields }),
     recordView: (fields) => request('/views', { method: 'POST', body: fields }),
     listPosts: () => request('/posts'),
