@@ -1,4 +1,5 @@
 import { currentAdmin, login, logout, requireAdmin } from "./auth.ts";
+import { clipInfo, createClip, deleteClip, openClip, type ClipEnv } from "./clips.ts";
 import { HttpError, clientIp, json, rateLimit, readBody, sha256, text } from "./http.ts";
 import { createMailbox, deleteMailbox, listMailboxes, updateMailbox } from "./mail/accounts.ts";
 import { handleWebhook } from "./mail/inbound.ts";
@@ -6,7 +7,7 @@ import { mailRoute } from "./mail/routes.ts";
 import type { MailEnv } from "./mail/store.ts";
 import { createReceipt, deleteReceipt, listReceipts, sendReceipt, updateInvoice, type ReceiptEnv } from "./receipts.ts";
 
-interface Env extends ReceiptEnv, MailEnv {
+interface Env extends ReceiptEnv, MailEnv, ClipEnv {
   ASSETS: Fetcher;
   TURNSTILE_SECRET: string;
   VIEWS_LIMIT: RateLimit;
@@ -211,6 +212,13 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   const publicPostMatch = path.match(/^\/api\/posts\/([^/]+)$/);
   if (publicPostMatch && method === "GET") return publicPost(env, decodeURIComponent(publicPostMatch[1]!));
 
+  if (path === "/api/clips" && method === "POST") return createClip(request, env, (token) => verifyTurnstile(request, env, token));
+  const clipMatch = path.match(/^\/api\/clips\/([^/]+)$/);
+  if (clipMatch && method === "GET") return clipInfo(env, decodeURIComponent(clipMatch[1]!));
+  if (clipMatch && method === "DELETE") return deleteClip(request, env, decodeURIComponent(clipMatch[1]!));
+  const openClipMatch = path.match(/^\/api\/clips\/([^/]+)\/open$/);
+  if (openClipMatch && method === "POST") return openClip(request, env, decodeURIComponent(openClipMatch[1]!));
+
   if (isMailApi(path)) return mailRoute(request, env, url, path);
 
   if (path === "/api/admin/login" && method === "POST") return login(request, env.DB);
@@ -273,6 +281,17 @@ const MAIL_HOST_FILES: Record<string, { from: string; headers: Record<string, st
   },
 };
 
+// Sealed clips: kept out of search engines, caches and other sites' logs, and only this site's
+// scripts (plus the page's two inline ones, by hash) may run beside the text they copy.
+const CLIP_PAGE_HEADERS = {
+  "X-Robots-Tag": "noindex, nofollow",
+  "Cache-Control": "no-store",
+  "Referrer-Policy": "no-referrer",
+  "Content-Security-Policy":
+    "default-src 'self'; script-src 'self' 'sha256-4yMtWB2OZd/aTEzMVSKDPL061aJnL0X4nAhGewvBfSI=' 'sha256-V6OKUKOoxVGGs5s4ZamlFbFXS1v7/UHMYNA8Y/a1MDU=' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+  "X-Content-Type-Options": "nosniff",
+};
+
 const onMailHost = (url: URL) => url.hostname.startsWith("mail.");
 const isMailApi = (path: string) => path === "/api/mail" || path.startsWith("/api/mail/");
 
@@ -298,7 +317,13 @@ async function page(request: Request, env: Env, url: URL): Promise<Response> {
   } else if (mailPath && (url.hostname === env.MAIL_DOMAIN || url.hostname === `www.${env.MAIL_DOMAIN}`)) {
     return Response.redirect(`https://mail.${env.MAIL_DOMAIN}/`, 301);
   }
-  return env.ASSETS.fetch(request);
+  const response = await env.ASSETS.fetch(request);
+  if (url.pathname === "/clip/" || url.pathname === "/clip") {
+    const page = new Response(response.body, response);
+    for (const [name, value] of Object.entries(CLIP_PAGE_HEADERS)) page.headers.set(name, value);
+    return page;
+  }
+  return response;
 }
 
 export default {
