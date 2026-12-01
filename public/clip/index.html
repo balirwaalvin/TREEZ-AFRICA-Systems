@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seal text from your clipboard behind a link. It is encrypted in your browser and never shown on screen: whoever opens the link copies it and pastes it to read it.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Secure Clipboard — TREEZ AFRICA SYSTEMS</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script>try{if(sessionStorage.getItem('tz-seen'))document.documentElement.classList.add('tz-seen')}catch(e){}</script>
+  <link rel="stylesheet" href="/css/global.css?v=20261024">
+  <link rel="stylesheet" href="/css/animations.css?v=20261024">
+  <link rel="stylesheet" href="/css/header.css?v=20261024">
+  <link rel="stylesheet" href="/css/footer.css?v=20261024">
+  <link rel="stylesheet" href="/css/about.css?v=20261024">
+  <link rel="stylesheet" href="/css/contact.css?v=20261024">
+  <link rel="stylesheet" href="/css/clip.css?v=20261201">
+</head>
+<body>
+
+  <div class="preloader"><div class="preloader-inner"><div class="preloader-logo">treez_africa <span>// systems</span></div><div class="preloader-bar"></div></div></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo"><img class="logo-icon-nav" src="/assets/images/logo-mark.png" alt="TREEZ AFRICA SYSTEMS"><div class="logo-text">TREEZ AFRICA<span>systems</span></div></a>
+      <nav class="nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/services/" class="nav-link">Services</a>
+        <a href="/projects/" class="nav-link">Projects</a>
+        <a href="/portfolio/" class="nav-link">Partners</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+        <button class="cmdk-trigger" aria-label="Search (Ctrl K)"><i data-lucide="search"></i><span>Search</span><span class="cmdk-kbd">Ctrl K</span></button>
+        <a href="/booking/" class="btn btn-primary btn-sm nav-cta">Start a project <i data-lucide="arrow-right"></i></a>
+      </nav>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+  <div class="mobile-nav">
+    <a href="/" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/services/" class="nav-link">Services</a>
+    <a href="/projects/" class="nav-link">Projects</a>
+    <a href="/portfolio/" class="nav-link">Partners</a>
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="/contact/" class="nav-link">Contact</a>
+    <a href="/booking/" class="btn btn-primary">Start a project</a>
+  </div>
+  <!-- Command Palette -->
+  <div class="cmdk-overlay" id="cmdkOverlay" hidden>
+    <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmdk-input-row">
+        <i data-lucide="search"></i>
+        <input type="text" id="cmdkInput" class="cmdk-input" placeholder="Search pages, services, actions" autocomplete="off">
+        <span class="cmdk-esc">ESC</span>
+      </div>
+      <div class="cmdk-results" id="cmdkResults"></div>
+    </div>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-content">
+        <div class="breadcrumb"><a href="/">Home</a><i data-lucide="chevron-right"></i><span>Secure Clipboard</span></div>
+        <h1 class="reveal">Secure Clipboard</h1>
+        <p class="reveal">Paste or type some text, seal it, and share the link. The text never appears on screen. Whoever opens the link copies it to their clipboard and pastes it wherever they want to read it.</p>
+      </div>
+      <div class="page-hero-visual reveal" aria-hidden="true">
+        <div class="hv-terminal">
+          <div class="hv-bar"><span></span><span></span><span></span><em>clip.seal</em></div>
+          <dl class="clip-hv">
+            <div><dt>cipher</dt><dd>AES-256-GCM, in your browser</dd></div>
+            <div><dt>key</dt><dd>only in the link, after the #</dd></div>
+            <div><dt>stored</dt><dd>ciphertext, never text</dd></div>
+            <div><dt>on screen</dt><dd>a fingerprint, never text</dd></div>
+            <div><dt>to read</dt><dd><b>copy</b> &rarr; <b>paste</b></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section clip-section">
+    <div class="container">
+      <div class="clip-layout">
+
+        <!-- Seal a clip -->
+        <div class="clip-card" id="clipSeal">
+          <div class="clip-card-head">
+            <h3>Seal a clip</h3>
+            <span class="clip-tag"><i data-lucide="lock"></i> encrypted before upload</span>
+          </div>
+
+          <form id="clipForm" novalidate>
+            <div class="clip-field">
+              <div class="clip-field-top">
+                <label for="clipText">Text</label>
+                <div class="clip-tools">
+                  <button type="button" class="clip-tool" id="clipPaste" hidden><i data-lucide="clipboard-paste"></i> Paste</button>
+                  <button type="button" class="clip-tool" id="clipReveal" aria-pressed="false" aria-controls="clipText"><i data-lucide="eye"></i> <span>Show</span></button>
+                </div>
+              </div>
+              <textarea id="clipText" class="clip-input is-masked" rows="9" maxlength="100000" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste or type the text to seal"></textarea>
+              <div class="clip-meta"><span id="clipCount">0 / 100,000 characters</span><span id="clipMaskState">Hidden as you type</span></div>
+            </div>
+
+            <div class="clip-options">
+              <label class="clip-select">
+                <span>Expires</span>
+                <select id="clipExpires">
+                  <option value="1h">in 1 hour</option>
+                  <option value="1d">in 1 day</option>
+                  <option value="7d" selected>in 7 days</option>
+                  <option value="30d">in 30 days</option>
+                </select>
+              </label>
+              <label class="clip-check">
+                <input type="checkbox" id="clipBurn">
+                <span>Delete it after the first copy</span>
+              </label>
+            </div>
+
+            <div id="clipSpamCheck"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg clip-submit"><i data-lucide="lock"></i> Seal and get link</button>
+            <div class="form-message" id="clipFormMessage" role="status"></div>
+          </form>
+
+          <div class="clip-result" id="clipResult" hidden>
+            <p class="clip-result-title"><span class="status-dot"></span> Sealed. Share this link:</p>
+            <div class="clip-link-row">
+              <input id="clipLink" class="clip-input" type="text" readonly aria-label="Link to the sealed clip">
+              <button type="button" class="btn btn-primary" id="clipCopyLink"><i data-lucide="link"></i> <span>Copy link</span></button>
+            </div>
+            <dl class="clip-facts">
+              <div><dt>expires</dt><dd id="clipResultExpiry"></dd></div>
+              <div><dt>after copy</dt><dd id="clipResultBurn"></dd></div>
+            </dl>
+            <div class="clip-actions">
+              <a class="clip-tool" id="clipOpenLink" href="/clip/" target="_blank" rel="noopener"><i data-lucide="external-link"></i> Open</a>
+              <button type="button" class="clip-tool clip-tool-danger" id="clipDelete"><i data-lucide="trash-2"></i> Delete now</button>
+              <button type="button" class="clip-tool" id="clipAnother"><i data-lucide="plus"></i> Seal another</button>
+            </div>
+            <div class="form-message" id="clipResultMessage" role="status"></div>
+            <p class="clip-note">Anyone with the full link can copy the text, so share it the way you would share the text itself. The key exists only in the link: if the link is lost, nobody can recover the text, including us. <em>Delete now</em> works only from this page, before you leave it.</p>
+          </div>
+        </div>
+
+        <!-- Open a clip -->
+        <div class="clip-card" id="clipOpen" hidden>
+          <div class="clip-card-head">
+            <h3>Sealed clip</h3>
+            <span class="clip-tag"><i data-lucide="eye-off"></i> hidden by design</span>
+          </div>
+
+          <div class="clip-vault">
+            <div class="clip-vault-mask" id="clipMask" aria-hidden="true"></div>
+            <div class="clip-vault-hash">
+              <span>sha-256</span>
+              <code id="clipFingerprint">loading&hellip;</code>
+            </div>
+          </div>
+
+          <dl class="clip-facts">
+            <div><dt>size</dt><dd id="clipSize">&ndash;</dd></div>
+            <div><dt>expires</dt><dd id="clipExpiry">&ndash;</dd></div>
+            <div><dt>after copy</dt><dd id="clipBurnInfo">&ndash;</dd></div>
+          </dl>
+
+          <button type="button" class="btn btn-primary btn-lg clip-submit" id="clipCopy" disabled><i data-lucide="copy"></i> <span>Copy to clipboard</span></button>
+          <p class="clip-hint">The text is never shown on this page. Paste it into a note, a chat or a document to read it.</p>
+          <div class="form-message" id="clipOpenMessage" role="status"></div>
+          <a href="/clip/" class="clip-new">Seal your own clip <i data-lucide="arrow-right"></i></a>
+        </div>
+
+        <!-- How it works -->
+        <aside class="clip-how">
+          <span class="clip-label">How it works</span>
+          <ol class="clip-steps">
+            <li><b>01</b><div><h4>Seal</h4><p>Your browser encrypts the text with a new random key before anything is sent. We store only the scrambled result.</p></div></li>
+            <li><b>02</b><div><h4>Share</h4><p>The key rides in the link after the <code>#</code>. Browsers never send that part to a server, so we never see it.</p></div></li>
+            <li><b>03</b><div><h4>Copy, then paste</h4><p>Whoever opens the link sees a fingerprint instead of the text. One click decrypts it straight onto their clipboard.</p></div></li>
+          </ol>
+          <p class="clip-how-note">Clips expire on their own. Choose <em>delete it after the first copy</em> for passwords and other one-time secrets.</p>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="logo"><img class="logo-icon-nav" src="/assets/images/logo-mark.png" alt="TREEZ AFRICA SYSTEMS"><div class="logo-text">TREEZ AFRICA<span>systems</span></div></a>
+            <p>We design, build, and operate production software for African banks, enterprises, and mobile platforms — web, mobile, and the infrastructure underneath.</p>
+            <div class="footer-socials"><a href="https://www.linkedin.com/company/treez-africa-systems" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://github.com/treezafricasystems" target="_blank" rel="noopener" aria-label="GitHub">gh</a><a href="https://www.youtube.com/@treezsystems" target="_blank" rel="noopener" aria-label="YouTube">yt</a></div>
+          </div>
+          <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="/about/">About Us</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Projects</a></li><li><a href="/portfolio/">Partners</a></li><li><a href="/blog/">Blog</a></li><li><a href="/booking/">Book Us</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+          <div class="footer-col"><h4>Services</h4><ul class="footer-links"><li><a href="/services/">Web Applications</a></li><li><a href="/services/">Mobile Apps</a></li><li><a href="/services/">Enterprise Banking</a></li><li><a href="/services/">System Maintenance</a></li><li><a href="/services/">IT Consulting</a></li></ul></div>
+          <div class="footer-col footer-newsletter"><h4>Stay Updated</h4><p>Subscribe for tech insights.</p><form class="newsletter-form"><input type="email" placeholder="Your email"><button type="submit">Subscribe</button></form><div style="margin-top:24px;"><div class="footer-contact-item"><i data-lucide="map-pin"></i><span>Kampala, Uganda</span></div><div class="footer-contact-item"><i data-lucide="phone"></i><span>+256 782 607 351</span></div><div class="footer-contact-item"><i data-lucide="mail"></i><span>care@treez.tech</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="container"><div class="footer-bottom"><p>&copy; 2026 TREEZ AFRICA SYSTEMS. All rights reserved.</p><div class="footer-subsidiary"><i data-lucide="building-2"></i> A subsidiary of <a href="#">TREEZ AFRICA HOLDINGS</a></div><a class="admin-access" href="/admin/" aria-label="Admin sign in" title="Admin sign in"><i data-lucide="key"></i></a></div></div>
+  </footer>
+
+  <button class="back-to-top"><i data-lucide="chevron-up"></i></button>
+  <script src="/js/main.js?v=20261024"></script>
+  <script src="/js/animations.js?v=20261024"></script>
+  <script src="/js/api.js?v=20261201"></script>
+  <script src="/js/clip.js?v=20261201"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.46.0/dist/umd/lucide.js"></script>
+  <script>lucide.createIcons();</script>
+  <script src="/js/command-palette.js?v=20261201"></script>
+</body>
+</html>
