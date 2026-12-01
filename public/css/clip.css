@@ -1,0 +1,507 @@
+/* ============================================
+   TREEZ AFRICA SYSTEMS — Secure Clipboard (/clip/)
+   Builds on about.css (page hero) and contact.css (form messages).
+   ============================================ */
+
+/* ---- Hero readout ---- */
+.clip-hv {
+  margin: 0;
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.clip-hv div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.clip-hv div:last-child {
+  border-bottom: 0;
+}
+
+.clip-hv dt {
+  color: var(--text-2);
+}
+
+.clip-hv dd {
+  margin: 0;
+  color: var(--text-0);
+}
+
+.clip-hv b {
+  color: var(--status-green);
+  font-weight: 500;
+}
+
+/* ---- Layout ---- */
+.clip-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.clip-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: clamp(24px, 3.5vw, 38px);
+}
+
+.clip-card[hidden],
+.clip-result[hidden],
+#clipForm[hidden] {
+  display: none;
+}
+
+.clip-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.clip-card-head h3 {
+  margin: 0;
+}
+
+.clip-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: var(--radius-sm);
+  background: rgba(52, 211, 153, 0.06);
+  color: var(--status-green);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.clip-tag svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---- Text field ---- */
+.clip-field {
+  margin-bottom: 22px;
+}
+
+.clip-field-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.clip-field-top label,
+.clip-select > span,
+.clip-label {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--text-1);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.clip-tools,
+.clip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.clip-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-1);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.clip-tool[hidden] {
+  display: none;
+}
+
+.clip-tool svg {
+  width: 14px;
+  height: 14px;
+}
+
+.clip-tool:hover:not(:disabled) {
+  border-color: var(--amber);
+  color: var(--text-0);
+}
+
+.clip-tool:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.clip-tool[aria-pressed="true"] {
+  border-color: rgba(255, 176, 32, 0.5);
+  color: var(--amber);
+}
+
+.clip-tool-danger:hover:not(:disabled) {
+  border-color: var(--status-red);
+  color: var(--status-red);
+}
+
+.clip-input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-1);
+  color: var(--text-0);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+textarea.clip-input {
+  min-height: 210px;
+  resize: vertical;
+}
+
+.clip-input::placeholder {
+  color: var(--text-2);
+}
+
+.clip-input:focus {
+  outline: none;
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(255, 176, 32, 0.12);
+}
+
+/* Hidden while typing: each character is drawn as a dot. */
+.clip-input.is-masked {
+  -webkit-text-security: disc;
+  letter-spacing: 0.12em;
+}
+
+/* Browsers without text-security draw the text invisibly instead; the caret still shows. */
+@supports not (-webkit-text-security: disc) {
+  .clip-input.is-masked {
+    color: transparent;
+    caret-color: var(--amber);
+    background-image: repeating-linear-gradient(180deg, transparent 0 1.25em, rgba(255, 255, 255, 0.05) 1.25em 1.45em);
+    background-position: 0 13px;
+  }
+
+  .clip-input.is-masked::selection {
+    color: transparent;
+  }
+}
+
+.clip-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-2);
+}
+
+/* ---- Options ---- */
+.clip-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px 28px;
+  margin-bottom: 22px;
+}
+
+.clip-select {
+  display: grid;
+  gap: 9px;
+}
+
+.clip-select select {
+  min-width: 170px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-1);
+  color: var(--text-0);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.clip-select select:focus {
+  outline: none;
+  border-color: var(--amber);
+}
+
+.clip-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  color: var(--text-1);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.clip-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--amber);
+}
+
+.clip-submit {
+  width: 100%;
+  justify-content: center;
+}
+
+.clip-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.form-message.warning {
+  display: block;
+  background: rgba(255, 176, 32, 0.08);
+  color: var(--amber);
+  border: 1px solid rgba(255, 176, 32, 0.28);
+}
+
+/* ---- Sealed result ---- */
+.clip-result-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--status-green);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.clip-link-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.clip-link-row .clip-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+}
+
+.clip-link-row .btn {
+  flex-shrink: 0;
+}
+
+.clip-note {
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+/* ---- Facts ledger (result + open views) ---- */
+.clip-facts {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.clip-facts div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.clip-facts div:last-child {
+  border-bottom: 0;
+}
+
+.clip-facts dt {
+  color: var(--text-2);
+}
+
+.clip-facts dd {
+  margin: 0;
+  color: var(--text-0);
+}
+
+/* ---- The hidden contents ---- */
+.clip-vault {
+  position: relative;
+  margin-bottom: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 8px, transparent 8px 16px),
+    var(--bg-1);
+  overflow: hidden;
+}
+
+.clip-vault-mask {
+  display: grid;
+  gap: 12px;
+  min-height: 132px;
+  padding: 24px 20px;
+  align-content: center;
+}
+
+.clip-vault-mask span {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: radial-gradient(circle, var(--text-2) 2.5px, transparent 3px) 0 50% / 14px 10px repeat-x;
+  opacity: 0.8;
+}
+
+.clip-vault-hash {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-0);
+}
+
+.clip-vault-hash span {
+  flex-shrink: 0;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clip-vault-hash code {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  word-break: break-word;
+}
+
+.is-copied .clip-vault {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.is-copied .clip-vault-mask span {
+  background-image: radial-gradient(circle, var(--status-green) 2.5px, transparent 3px);
+}
+
+.clip-hint {
+  margin: 14px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  text-align: center;
+}
+
+.clip-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.clip-new svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---- How it works ---- */
+.clip-how {
+  padding: 6px 0;
+}
+
+.clip-steps {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.clip-steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.clip-steps b {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.clip-steps h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.clip-steps p {
+  margin: 0;
+  color: var(--text-1);
+  font-size: var(--fs-small);
+  line-height: 1.65;
+}
+
+.clip-steps code {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--bg-2);
+  color: var(--amber);
+  font-family: var(--font-mono);
+}
+
+.clip-how-note {
+  margin: 20px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 900px) {
+  .clip-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .clip-link-row {
+    flex-direction: column;
+  }
+
+  .clip-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
