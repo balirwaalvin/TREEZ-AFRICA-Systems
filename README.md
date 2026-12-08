@@ -333,29 +333,33 @@ curl -X POST http://127.0.0.1:2526/inject -H 'Content-Type: application/json' \
 
 ### Prerequisites
 
-All you need is a modern web browser — no build tools, package managers, or servers required.
+- [Node.js](https://nodejs.org/) 22.18 or later
+- The `cf` CLI (`npm install -g cf`, then `cf auth login`), needed only to deploy or to work with the live database
+
+The pages call the Worker API in `src/` (forms, blog, admin, mail, clips), so run the site through the local dev server rather than opening the HTML files directly.
 
 ### Run Locally
 
 ```bash
 # Clone the repository
 git clone https://github.com/balirwaalvin/TREEZ-AFRICA-Systems.git
-
-# Navigate into the project
 cd TREEZ-AFRICA-Systems
 
-# Open in your browser
-# Windows
-start index.html
+# Install dependencies
+npm install
 
-# macOS
-open index.html
+# Local settings (Cloudflare's always-pass Turnstile test secret)
+cp .dev.vars.example .dev.vars
 
-# Linux
-xdg-open index.html
+# Create the local database and an admin account
+npm run db:migrate:local
+npm run admin:create -- you@example.com --local
+
+# Start the site and API at http://localhost:5173
+npm run dev
 ```
 
-Or simply open `index.html` directly in any web browser.
+See **Hosting & Backend** above for tests, deploys and backups.
 
 <br>
 
