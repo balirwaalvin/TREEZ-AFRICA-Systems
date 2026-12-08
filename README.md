@@ -74,6 +74,7 @@ This repository contains the official company website — a modern, animated, mu
 | 🏠 **Home** | Editorial hero with a live Africa network map and "systems ledger", architecture-diagram about panel, service cards, tech-stack band, engineering pipeline, case studies, testimonials |
 | 📖 **About** | Company changelog (history as version entries), mission/vision/values manifesto, team roster |
 | 🛠️ **Services** | 5 service sections each with a bespoke coded panel (Lighthouse scores, release channels, transaction ledger, uptime, roadmap), technology stack manifest, process pipeline |
+| 🗂️ **Projects** | "Products in Production" (the TREEZ streaming platform, the CDSU portal, TUNDA, Roomio and the Kumbuka Android app in early access) and "Systems Behind the Scenes" (banking, telecoms and enterprise systems delivered with partners) |
 | 🤝 **Partners** | Partner logo wall, partner story cards, landmark-project bento grid, partner testimonials, stats |
 | 📅 **Booking** | 4-step consultation form: Contact → Services → Project Details → Review & Submit |
 | 📝 **Blog** | Editorial article index (date-tile rows), categories, reading times |
