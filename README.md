@@ -324,8 +324,15 @@ curl -X POST http://127.0.0.1:2526/inject -H 'Content-Type: application/json' \
 | **Fonts** | [Google Fonts](https://fonts.google.com/) — IBM Plex Mono + IBM Plex Sans |
 | **Animations** | CSS transitions + IntersectionObserver scroll-reveal |
 | **Navigation** | Dependency-free command palette (`Ctrl/Cmd K`) |
+| **Receipt PDFs** | [pdf-lib](https://pdf-lib.js.org/) via CDN, drawn in the admin's browser (`public/js/receipt-pdf.js`) |
+| **API** | TypeScript on [Cloudflare Workers](https://developers.cloudflare.com/workers/) (`src/`) |
+| **Database** | [Cloudflare D1](https://developers.cloudflare.com/d1/) (SQLite), schema in `migrations/` |
+| **File storage** | [Cloudflare R2](https://developers.cloudflare.com/r2/) bucket `treez-mail` for email bodies and attachments |
+| **Email** | [Resend](https://resend.com) for mailboxes and receipts |
+| **Spam protection** | [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) and per-IP rate limits |
+| **Build & deploy** | Vite with `@cloudflare/vite-plugin`, and the `cf` CLI |
 
-> **Zero dependencies. Zero frameworks. Pure HTML, CSS & JavaScript.**
+> **No front-end framework.** The pages are plain HTML, CSS and JavaScript, and the only npm packages are build and deploy tools.
 
 <br>
 
