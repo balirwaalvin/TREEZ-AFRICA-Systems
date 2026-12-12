@@ -121,6 +121,7 @@ TREEZ-AFRICA-Systems/
     ├── clip/index.html         # Secure Clipboard — served at /clip/ (links are /clip/#<id>.<key>)
     ├── admin/index.html        # Private admin workspace — served at /admin/
     ├── mail/index.html         # treez.tech mailboxes — served at the root of mail.treez.tech
+    ├── mail/manifest.webmanifest, mail/sw.js   # Installable mail app and its service worker (notifications, offline shell)
     ├── about.html, services.html, …   # Redirect stubs -> their /slug/ equivalent
     ├── 404.html                # Custom not-found page (stays at root)
     ├── favicon.png             # Brand favicon (amber circuit-tree mark)
@@ -138,12 +139,19 @@ TREEZ-AFRICA-Systems/
     │   ├── services.css        # Service panels, stack manifest, process pipeline
     │   ├── portfolio.css       # Partner wall, showcase cards, bento grid
     │   ├── booking.css         # Multi-step form & sidebar
+    │   ├── projects.css        # Projects page: live product cards (partner grid reuses portfolio.css)
     │   ├── blog.css            # Blog index & article typography
-    │   └── contact.css         # Contact form, ledger & FAQ
+    │   ├── contact.css         # Contact form, ledger & FAQ
+    │   ├── clip.css            # Secure Clipboard page
+    │   ├── admin.css           # Admin workspace
+    │   ├── admin-receipts.css  # Admin: Receipts tab
+    │   ├── admin-mailboxes.css # Admin: Mailboxes tab
+    │   └── mail.css            # Three-pane mail client at mail.treez.tech
     │
     ├── js/
     │   ├── api.js               # Client for the site's API and the spam check
     │   ├── main.js              # Navbar, preloader, smooth scroll
+    │   ├── analytics.js         # Records one page view per browser session (POST /api/views)
     │   ├── animations.js        # IntersectionObserver scroll-reveal & stagger
     │   ├── hero.js              # Homepage network map (dot-matrix Africa) & headline decode
     │   ├── live-panels.js       # Live panels: metrics, transactions, terminals, CI run, partner graph, clock
@@ -152,7 +160,13 @@ TREEZ-AFRICA-Systems/
     │   ├── booking.js           # Multi-step form logic, validation & submission
     │   ├── contact.js           # Contact form validation, submission & FAQ accordion
     │   ├── blog-public.js       # Blog index — API fetch with static fallback
-    │   └── blog-post-public.js  # Blog post — API fetch with static fallback
+    │   ├── blog-post-public.js  # Blog post — API fetch with static fallback
+    │   ├── clip.js              # Secure Clipboard: encrypts in the browser, seals and opens clips
+    │   ├── admin.js             # Admin workspace: sign-in, messages, blog posts, page views
+    │   ├── admin-receipts.js    # Admin: issue, preview and email receipts
+    │   ├── admin-mailboxes.js   # Admin: issue, reset, switch off and delete mailboxes
+    │   ├── receipt-pdf.js       # Draws the eReceipt PDF in the browser with pdf-lib
+    │   └── mail.js              # Mail client for mail.treez.tech
     │
     └── assets/
         └── images/              # Brand mark only — no stock/AI imagery
