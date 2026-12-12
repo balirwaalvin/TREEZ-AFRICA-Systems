@@ -213,6 +213,25 @@ MAIL_TEST=1 BASE_URL=http://localhost:4173 ADMIN_EMAIL=you@example.com ADMIN_PAS
 
 **Backups:** D1 Time Travel keeps restore points automatically for a limited window. `npm run backup:schedule` also saves a separate copy to `backups/daily/` once a day on this Linux computer, using a systemd user timer. It runs at midnight, or the next time you sign in if the computer was off, and keeps the newest 30. If a backup fails it retries, then shows a desktop notification; see the reason with `journalctl --user -u treez-backup`, and run `cf auth login` if the sign-in expired. If the project folder moves, run `npm run backup:schedule` again. `npm run backup` saves a one-off copy to `backups/` that is never deleted automatically. Backup files contain customer details and are ignored by git.
 
+### Worker settings
+
+All of these are declared in `cloudflare.config.ts`. Secrets are stored in Cloudflare (or `.dev.vars` locally) and never committed.
+
+| Name | Kind | What it is for |
+|:-----|:-----|:---------------|
+| `ASSETS` | Static assets | The files in `public/` |
+| `DB` | D1 database | `treez-db`: messages, blog posts, page views, admins, invoices and receipts, mailboxes, clips; schema in `migrations/` |
+| `MAIL_FILES` | R2 bucket | `treez-mail`: email bodies, attachments and original `.eml` files |
+| `VIEWS_LIMIT` | Rate limit | Caps page view writes per IP (30 a minute) |
+| `MAIL_DOMAIN` | Text | `treez.tech`, the domain mailboxes belong to |
+| `RESEND_API_URL` | Text | Resend's API, or the local stand-in on port 2526 in mail-test mode |
+| `TURNSTILE_SECRET` | Secret | Checks the spam test on public forms (`.dev.vars.example` has Cloudflare's always-pass test value) |
+| `RESEND_API_KEY` | Secret | Sends mailbox email and receipts |
+| `RESEND_WEBHOOK_SECRET` | Secret | Verifies Resend's webhook calls to `/api/mail/inbound` |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Secrets | Sign new-mail notifications; set both with `npm run push:keys` |
+
+In mail-test mode (`npm run dev:mail-test`) the Resend and VAPID values are public test values, so nothing is really sent, and `PUSH_TEST_ENDPOINT` points notifications at the stand-in.
+
 ## 🔐 Admin Workspace
 
 The private admin workspace is at `/admin/` and is intentionally linked only by a low-contrast key icon in the footer. There is no public sign-up: admins are created from the command line, and the password is typed at a hidden prompt.
